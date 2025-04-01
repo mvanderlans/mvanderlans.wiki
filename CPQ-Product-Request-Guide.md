@@ -13,11 +13,11 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | Is Prorated? | More Details Below |
 | Additional Price Details | More Details Below |
 | Nonstandard Discounting Rules | More Details Below |
-|Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
-|Is License? | Set Is License 'Is_License__c' to True/False|
-|Is Seat? | Set Is Seat 'Is_Seat__c' to True/False|
-|Is Renewable? | If yes, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'Renewable' <br> If no, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'One-Time' |
-|Standalone, Bundle, Add On?| If Standalone or Bundle, set Component 'SBQQ__Component__c' to False <br> If Add On, set Component 'SBQQ__Component__c' to TRUE |
+| Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
+| Is License? | Set Is License 'Is_License__c' to True/False|
+| Is Seat? | Set Is Seat 'Is_Seat__c' to True/False|
+| Is Renewable? | If yes, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'Renewable' <br> If no, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'One-Time' |
+| Standalone, Bundle, Add On?| If Standalone or Bundle, set Component 'SBQQ__Component__c' to False <br> If Add On, set Component 'SBQQ__Component__c' to TRUE |
 | Billing Entity Type | Maps directly to the Billing Entity Type 'Billing_Entity_Type__c' picklist |
 | (If Add On) Parent Product | More Details Below |
 | (If Add On) Quantity Guidelines | More Details Below |
@@ -37,12 +37,12 @@ All Products in Salesforce need to have a Price Book Entry record associated to 
 Handling Proration for Products differs depending on the Product Family that the SKU being created falls within. 
 
 ### Professional Services
-Professional Services SKUs are not Contracted in Salesforce meaning that there will be no Subscriptions generated in CPQ from Professional Services Quote Lines. To prevent a Professional Services SKU from being prorated: 
+To prevent a Professional Services SKU from being prorated: 
 * Set the Subscription Pricing 'SBQQ__SubscriptionPricing__c' to null
 * Set the Subscription Type 'SBQQ__SubscriptionType__c' to One-Time
 
 ### Metered Forecasting
-Metered Forecasting SKUs are contracted in Salesforce meaning that Subscriptions will be generated from the Quote Lines. Because of this, the Subscription fields on the Product need to be populated, and voiding Proration is handled in a Price Rule.
+Voiding proration for Metered Forecasting SKUs is handled in a Price Rule.
 To prevent a Metered Forecasting SKU from being prorated: 
 1. Navigate to the 'Ignore Prorate Multiplier (ver Spring 20') Price Rule
 2. Select one of the existing Price Condition records and use the Clone button
@@ -52,5 +52,24 @@ To prevent a Metered Forecasting SKU from being prorated:
 Certain products in the GitHub catalog have dynamic pricing that changes based on the Region, Offering Sub-Type, and/or Catalog Quote Line field values. These products will typically have a $0 List Price in the Price Book Entry and have their List Price managed through Pricing Container 'Pricing_Container__c' records. Each Pricing Container record houses a List Price based on the Region, Offering Sub-Type, and/or Catalog populated on the record. The Pricing Container object has a many-to-one relationship with the Product object, so multiple Pricing Container records can be created for each SKU to house different potential List Prices.
 To create Pricing Container records for a new SKU: 
 1. Review the Price Rules with the 'Pricing Container - ' prefix to determine which rule will populate your List Price on your Products.
-2. Based on the Rule required, populate all of the necessary fields including
+2. Based on the Rule required, populate any of the necessary fields including List Price, Product (Lookup), Region, Catalog, Offering Sub-Type. Ensure that the Active checkbox is set to TRUE.
+3. Depending on the volume of Pricing Containers needed, these records can be easily data loaded via Inspector
+
+## Nonstandard Discounting Rules
+Potential Discounting Scenarios and Solutions: 
+If Product Should not be Discountable:
+- Set the Non Discountable 'SBQQ__NonDiscountable__c' field to TRUE. This will prevent the SKU from the having the Additional Discount Quote Line field edited in the Quote Line Editor
+
+## Add On Products
+If the Product is an Add On, Product Option records will need to be created to link the SKU to the Parent Product. When configuring the Product Option, the Optional SKU is the Add On Product and the Configured SKU is the Parent Product.
+
+Quantity Guideline Requirements for Add On Products can be solved for within Product Option records: 
+- A minimum or maximum quantity can defined in the 'Min Quantity' and 'Max Quantity' field respectively
+- Edit ability for the Quantity can defined in the 'Quantity Editable' checkbox
+- The default Quantity for the Product in the Bundle can defined in the 'Quantity' field
+- If the Quantity of the Add On SKU should always match the Quantity of the Bundle Parent, set the 'Type' field to Component
+- If the Quantity of the Add On SKU should always be independent of the Bundle Parent, set the 'Type' field to Accessory or Related Product
+
+Is Automatically Renewed? (Check with Siavash)
+
 
