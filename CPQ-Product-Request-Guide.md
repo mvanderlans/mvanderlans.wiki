@@ -53,7 +53,7 @@ Certain products in the GitHub catalog have dynamic pricing that changes based o
 To create Pricing Container records for a new SKU: 
 1. Review the Price Rules with the 'Pricing Container - ' prefix to determine which rule will populate your List Price on your Products.
 2. Based on the Rule required, populate any of the necessary fields including List Price, Product (Lookup), Region, Catalog, Offering Sub-Type. Ensure that the Active checkbox is set to TRUE.
-3. Depending on the volume of Pricing Containers needed, these records can be easily data loaded via Inspector. Reference 'Product and Related Object Load Template Link at the bottom of the wiki.
+3. Depending on the volume of Pricing Containers needed, these records can be easily data loaded via Inspector. Reference 'Product and Related Object Load Template' link at the bottom of the wiki.
 
 ## Nonstandard Discounting Rules
 Potential Discounting Scenarios and Solutions: 
