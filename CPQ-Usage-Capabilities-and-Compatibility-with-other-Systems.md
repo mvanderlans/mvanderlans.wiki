@@ -47,3 +47,11 @@ Salesforce uses consumption schedules to group consumption rates. Your consumpti
 ](https://help.salesforce.com/s/articleView?id=sales.cpq_consumption_rate_fields.htm&type=5)
 <br>[Consumption Schedule Fields
 ](https://help.salesforce.com/s/articleView?id=sales.cpq_consumption_schedule_fields.htm&type=5)
+
+## System Mockup
+![Screenshot 2025-04-02 at 3 12 58 PM](https://github.com/user-attachments/assets/5f0e6441-6f1c-4408-afde-03c2b13d055e)
+![Screenshot 2025-04-02 at 3 13 07 PM](https://github.com/user-attachments/assets/3f336a36-8748-465b-97a5-de51b464e76a)
+![Screenshot 2025-04-02 at 3 13 15 PM](https://github.com/user-attachments/assets/919b3974-d0ed-4b70-8b6b-a808fd2b143b)
+![Screenshot 2025-04-02 at 3 13 46 PM](https://github.com/user-attachments/assets/36fb3161-1d81-4fab-9492-7ee14a14a5e4)
+![Screenshot 2025-04-02 at 3 08 20 PM](https://github.com/user-attachments/assets/7953eaff-30ae-4d6f-8b29-1fff8c1867d7)
+![Screenshot 2025-04-02 at 3 13 28 PM](https://github.com/user-attachments/assets/e9d0fb81-b40f-43e7-b058-2bd3b3d26ad8)
