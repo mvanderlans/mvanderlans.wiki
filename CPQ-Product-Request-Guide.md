@@ -72,7 +72,7 @@ Quantity Guideline Requirements for Add On Products can be solved for within Pro
 
 Is Automatically Renewed? (Check with Siavash)
 
-## [Product and Related Object Load Template
+## Product and Related Object Load Template
 ](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
 
 
