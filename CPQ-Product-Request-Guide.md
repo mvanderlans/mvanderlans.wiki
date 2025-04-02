@@ -8,20 +8,20 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | Product Name  | Maps directly to Product Name 'Name' field   |
 | Description | Maps directly to the Product Description 'Description' field |
 | SKU    | Maps directly to the Product Code 'ProductCode' field |
-| List Price    | To be inserted in the List Price 'UnitPrice' field on the related Price Book Entry record. <br> More details below. |
+| List Price    | To be inserted in the List Price 'UnitPrice' field on the related Price Book Entry record. <br> Reference 'List Price' Section |
 | Is List Price Editable? | Set Price Editable 'SBQQ__PriceEditable__c' to True/False|
-| Is Prorated? | More Details Below |
-| Additional Price Details | More Details Below |
-| Nonstandard Discounting Rules | More Details Below |
+| Is Prorated? | Reference 'Proration' Section |
+| Additional Price Details | Reference 'Additional Price Details' Section |
+| Nonstandard Discounting Rules | Reference ' Nonstandard Discounting Rules' Section |
 | Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
 | Is License? | Set Is License 'Is_License__c' to True/False|
 | Is Seat? | Set Is Seat 'Is_Seat__c' to True/False|
 | Is Renewable? | If yes, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'Renewable' <br> If no, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'One-Time' |
 | Standalone, Bundle, Add On?| If Standalone or Bundle, set Component 'SBQQ__Component__c' to False <br> If Add On, set Component 'SBQQ__Component__c' to TRUE |
 | Billing Entity Type | Maps directly to the Billing Entity Type 'Billing_Entity_Type__c' picklist |
-| (If Add On) Parent Product | More Details Below |
-| (If Add On) Quantity Guidelines | More Details Below |
-| (If Add On) Is Automatically Renewed? | More Details Below |
+| (If Add On) Parent Product | Reference 'Add On Products' Section |
+| (If Add On) Quantity Guidelines | Reference 'Add On Products' Section |
+| (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section |
 | ARR Guidance | More Details Below |
 | Approval Matrix Changes / Rules | More Details Below |
 | Quote Template Guidelines / Changes to the T&C(s) | More Details Below |
@@ -72,7 +72,7 @@ Quantity Guideline Requirements for Add On Products can be solved for within Pro
 
 Is Automatically Renewed? (Check with Siavash)
 
-## Product and Related Object Load Template
-](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
+## Product and Related Object Template
+[Data Load Template Link](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
 
 
