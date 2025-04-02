@@ -22,10 +22,10 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | (If Add On) Parent Product | Reference 'Add On Products' Section |
 | (If Add On) Quantity Guidelines | Reference 'Add On Products' Section |
 | (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section |
-| ARR Guidance | More Details Below |
+| ARR Guidance | Not Templatized |
 | Approval Matrix Changes / Rules | More Details Below |
-| Quote Template Guidelines / Changes to the T&C(s) | More Details Below |
-| Nonstandard Business Guidance | More Details Below |
+| Quote Template Guidelines / Changes to the T&C(s) | Not Templatized |
+| Nonstandard Business Guidance | Not Templatized |
 
 ## List Price
 All Products in Salesforce need to have a Price Book Entry record associated to them to be usable in CPQ. Without an active Price Book Entry, the Products will not be selectable for a Quote. To create a Price Book Entry for the new SKU:
@@ -70,7 +70,10 @@ Quantity Guideline Requirements for Add On Products can be solved for within Pro
 - If the Quantity of the Add On SKU should always match the Quantity of the Bundle Parent, set the 'Type' field to Component
 - If the Quantity of the Add On SKU should always be independent of the Bundle Parent, set the 'Type' field to Accessory or Related Product
 
-Is Automatically Renewed? (Check with Siavash)
+Auto Renewal - TBD
+
+## Renewal Guidance
+TBD
 
 ## Product and Related Object Template
 [Data Load Template Link](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
