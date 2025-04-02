@@ -22,10 +22,10 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | (If Add On) Parent Product | Reference 'Add On Products' Section |
 | (If Add On) Quantity Guidelines | Reference 'Add On Products' Section |
 | (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section |
-| ARR Guidance | Not Templatized |
-| Approval Matrix Changes / Rules | More Details Below |
-| Quote Template Guidelines / Changes to the T&C(s) | Not Templatized |
-| Nonstandard Business Guidance | Not Templatized |
+| ARR Guidance | Not Standardized |
+| Approval Matrix Changes / Rules | Not Standardized |
+| Quote Template Guidelines / Changes to the T&C(s) | Not Standardized |
+| Nonstandard Business Guidance | Not Standardized |
 
 ## List Price
 All Products in Salesforce need to have a Price Book Entry record associated to them to be usable in CPQ. Without an active Price Book Entry, the Products will not be selectable for a Quote. To create a Price Book Entry for the new SKU:
