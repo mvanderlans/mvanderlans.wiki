@@ -5,15 +5,18 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 
 | SKU Request Issue  | CPQ Production Function |
 | -------- | ------- |
-| Product Name  | Maps directly to Product Name 'Name' field   |
-| Description | Maps directly to the Product Description 'Description' field |
-| SKU    | Maps directly to the Product Code 'ProductCode' field |
-| List Price    | To be inserted in the List Price 'UnitPrice' field on the related Price Book Entry record. <br> Reference 'List Price' Section |
+| Product Name| Maps directly to Product Name 'Name' field   |
+| Description| Maps directly to the Product Description 'Description' field |
+| SKU (Product Code)| Maps directly to the Product Code 'ProductCode' field |
+| List Price| To be inserted in the List Price 'UnitPrice' field on the related Price Book Entry record. <br> Reference 'List Price' Section |
 | Is List Price Editable? | Set Price Editable 'SBQQ__PriceEditable__c' to True/False|
 | Is Prorated? | Reference 'Proration' Section |
-| Additional Price Details | Reference 'Additional Price Details' Section - Change to If other than List Price, any other parameter that influences pricing? Please include more details. |
-| Nonstandard Discounting Rules | Reference ' Nonstandard Discounting Rules' Section - Is product discountable? Change wording |
+| If other than a single standard List Price, provide Pricing details here | Reference 'Additional Price Details' Section |
+| Is Discountable? | Reference ' Nonstandard Discounting Rules' Section - Is product discountable? Change wording |
 | Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
+| Revenue Play | Maps directly to the Revenue Play 'Revenue_Play__c' picklist|
+| Offerings Product Area | Maps directly to the Offerings Product Area 'Offerings_Product_Area__c' picklist|
+| Services Grouping | Maps directly to the Services Grouping 'Services_Grouping__c' picklist|
 | Is License? | Set Is License 'Is_License__c' to True/False|
 | Is Seat? | Set Is Seat 'Is_Seat__c' to True/False|
 | Is Renewable? | If yes, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'Renewable' <br> If no, set the Subscription Type 'SBQQ__SubscriptionType__c' Picklist to 'One-Time' |
@@ -21,11 +24,6 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | Billing Entity Type | Maps directly to the Billing Entity Type 'Billing_Entity_Type__c' picklist |
 | (If Add On) Parent Product | Reference 'Add On Products' Section |
 | (If Add On) Quantity Guidelines | Reference 'Add On Products' Section |
-| (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section - Remove |
-| ARR Guidance | Not Standardized |
-| Approval Matrix Changes / Rules | Not Standardized - Remove |
-| Quote Template Guidelines / Changes to the T&C(s) | Not Standardized |
-| Nonstandard Business Guidance | Not Standardized - Remove |
 
 ## List Price
 All Products in Salesforce need to have a Price Book Entry record associated to them to be usable in CPQ. Without an active Price Book Entry, the Products will not be selectable for a Quote. To create a Price Book Entry for the new SKU:
@@ -55,11 +53,6 @@ To create Pricing Container records for a new SKU:
 2. Based on the Rule required, populate any of the necessary fields including List Price, Product (Lookup), Region, Catalog, Offering Sub-Type. Ensure that the Active checkbox is set to TRUE.
 3. Depending on the volume of Pricing Containers needed, these records can be easily data loaded via Inspector. Reference 'Product and Related Object Load Template' link at the bottom of the wiki.
 
-## Nonstandard Discounting Rules
-Potential Discounting Scenarios and Solutions: 
-If Product Should not be Discountable:
-- Set the Non Discountable 'SBQQ__NonDiscountable__c' field to TRUE. This will prevent the SKU from the having the Additional Discount Quote Line field edited in the Quote Line Editor
-
 ## Add On Products
 If the Product is an Add On, Product Option records will need to be created to link the SKU to the Parent Product. When configuring the Product Option, the Optional SKU is the Add On Product and the Configured SKU is the Parent Product.
 
@@ -69,11 +62,6 @@ Quantity Guideline Requirements for Add On Products can be solved for within Pro
 - The default Quantity for the Product in the Bundle can defined in the 'Quantity' field
 - If the Quantity of the Add On SKU should always match the Quantity of the Bundle Parent, set the 'Type' field to Component
 - If the Quantity of the Add On SKU should always be independent of the Bundle Parent, set the 'Type' field to Accessory or Related Product
-
-Auto Renewal - TBD
-
-## Renewal Guidance
-TBD
 
 ## Product and Related Object Template
 [Data Load Template Link](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
