@@ -21,7 +21,7 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | Billing Entity Type | Maps directly to the Billing Entity Type 'Billing_Entity_Type__c' picklist |
 | (If Add On) Parent Product | Reference 'Add On Products' Section |
 | (If Add On) Quantity Guidelines | Reference 'Add On Products' Section |
-| (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section |
+| (If Add On) Is Automatically Renewed? | Reference 'Add On Products' Section - Remove |
 | ARR Guidance | Not Standardized |
 | Approval Matrix Changes / Rules | Not Standardized |
 | Quote Template Guidelines / Changes to the T&C(s) | Not Standardized |
