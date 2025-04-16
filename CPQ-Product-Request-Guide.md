@@ -11,7 +11,7 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | List Price    | To be inserted in the List Price 'UnitPrice' field on the related Price Book Entry record. <br> Reference 'List Price' Section |
 | Is List Price Editable? | Set Price Editable 'SBQQ__PriceEditable__c' to True/False|
 | Is Prorated? | Reference 'Proration' Section |
-| Additional Price Details | Reference 'Additional Price Details' Section |
+| Additional Price Details | Reference 'Additional Price Details' Section - Change to If other than List Price, any other parameter that influences pricing? Please include more details. |
 | Nonstandard Discounting Rules | Reference ' Nonstandard Discounting Rules' Section - Is product discountable? Change wording |
 | Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
 | Is License? | Set Is License 'Is_License__c' to True/False|
