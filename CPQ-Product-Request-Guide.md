@@ -12,7 +12,7 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | Is List Price Editable? | Set Price Editable 'SBQQ__PriceEditable__c' to True/False|
 | Is Prorated? | Reference 'Proration' Section |
 | Additional Price Details | Reference 'Additional Price Details' Section |
-| Nonstandard Discounting Rules | Reference ' Nonstandard Discounting Rules' Section |
+| Nonstandard Discounting Rules | Reference ' Nonstandard Discounting Rules' Section - Is product discountable? Change wording |
 | Product/SKU Family | Maps directly to the SKU Family 'SKU_Family__c' picklist|
 | Is License? | Set Is License 'Is_License__c' to True/False|
 | Is Seat? | Set Is Seat 'Is_Seat__c' to True/False|
