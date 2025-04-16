@@ -25,7 +25,7 @@ Below you will find documentation on translating 'SKU Request' issues into funct
 | ARR Guidance | Not Standardized |
 | Approval Matrix Changes / Rules | Not Standardized - Remove |
 | Quote Template Guidelines / Changes to the T&C(s) | Not Standardized |
-| Nonstandard Business Guidance | Not Standardized |
+| Nonstandard Business Guidance | Not Standardized - Remove |
 
 ## List Price
 All Products in Salesforce need to have a Price Book Entry record associated to them to be usable in CPQ. Without an active Price Book Entry, the Products will not be selectable for a Quote. To create a Price Book Entry for the new SKU:
