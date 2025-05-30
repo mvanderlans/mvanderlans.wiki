@@ -1,4 +1,4 @@
-## Products in Salesforce CPQ
+## Creating Products in Salesforce CPQ
 The Product (Product2) object in Salesforce is used to create and manage SKUs for the GitHub Product catalog. A record is created on this object for each SKU that needs to be quoted, configured, and/or contracted in Salesforce.
 
 Below you will find documentation on translating 'SKU Request' issues into functioning Products in CPQ:
