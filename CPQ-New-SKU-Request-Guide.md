@@ -64,6 +64,63 @@ Quantity Guideline Requirements for Add On Products can be solved for within Pro
 - If the Quantity of the Add On SKU should always match the Quantity of the Bundle Parent, set the 'Type' field to Component
 - If the Quantity of the Add On SKU should always be independent of the Bundle Parent, set the 'Type' field to Accessory or Related Product
 
+```mermaid
+erDiagram
+    Product2 {
+      Id PK
+      Name
+      ProductCode
+      Description
+      ...
+    }
+    Pricebook2 {
+      Id PK
+      Name
+      IsActive
+      ...
+    }
+    PricebookEntry {
+      Id PK
+      Pricebook2Id FK
+      Product2Id FK
+      UnitPrice
+      ...
+    }
+    QuoteLine {
+      Id PK
+      Product2Id FK
+      QuoteId FK
+      Quantity
+      ...
+    }
+    ProductOption {
+      Id PK
+      ParentProductId FK
+      OptionProductId FK
+      ConfigurationAttributeId FK
+      ...
+    }
+    ConfigurationAttribute {
+      Id PK
+      Name
+      ...
+    }
+    ProductFeature {
+      Id PK
+      Product2Id FK
+      ...
+    }
+
+    Product2 ||--o{ PricebookEntry : "has"
+    Pricebook2 ||--o{ PricebookEntry : "has"
+    Product2 ||--o{ QuoteLine : "has"
+    Product2 ||--o{ ProductOption : "is parent of"
+    ProductOption }o--|| Product2 : "references as option"
+    Product2 ||--o{ ProductFeature : "has"
+    ProductFeature ||--o{ ProductOption : "has"
+    ProductOption }o--|| ConfigurationAttribute : "uses"
+```
+
 ## Product and Related Object Template
 Reference the following link for an overview of the fields that can/should be populated for each Product record or related object. This should can be copied as a template and used to data load records which is useful in scenarios for adding more than one SKU.
 <br> [Data Load Template Link](https://docs.google.com/spreadsheets/d/122xV140DDCUhe0HVK5ijuSvhbjnSqZhdo8Volf-qTAk/edit?gid=1326320254#gid=1326320254)
