@@ -1,20 +1,22 @@
 ### High-Level Sales Process Overview
-[Metered Product Lifecycle - Sales-Service Flow.pdf](https://github.com/user-attachments/files/20872359/Metered.Product.Lifecycle.-.Sales-Service.Flow.pdf)
-
+![Sales-Serve Data Flow - Sales-Service Flow](https://github.com/user-attachments/assets/b71c6e75-6e4a-4aa2-8b2a-f658ff1ef792)
 
 ### Sales & Billing Systems Overview
 **- github.com (.Com)**
-  - Self-Serve Transactions will originate on .Com and
+  - Self-Serve Transactions will originate on .Com and flow to downstream systems
   - Self-Serve customers typically pay via credit card.
   - This is the same web/cloud based GitHub platform that developers use for their work on a daily basis
+
 **- Nimbus**
   - This is the intermediary app between GitHub.com and SFDC.
   - Events are published via .Com for Nimbus to consume and publish to Salesforce
   - Nimbus consumes transactions in Salesforce and publish to .Com
+
 **- Salesforce**
   - Sales-Serve Sales/Renewal/Amendments will originate in SFDC and worked manually by Sales Rep
   - Customer Quotes being processed by Sales within CPQ see customers typically requesting discounts
   - For enterprise customers, it is expected that data including Licenses, Seats, Expiration Dates, etc. is a 1:1:1 match between Salesforce, Zuora, and StaffTools
+
 **- Zuora**
   - All billing for GitHub is done through Zuora. It will receive Sales and Account information via SFDC.
   - Connection exists from CPQ Contract & Subscription to Zuora Subscription & Rate Charge
@@ -22,14 +24,17 @@
   - GitHub Customers Billed out of Azure still have their account and usage details visible in StaffTools.
   - If the CRM Account Id is populated in Zuora, that is the Salesforce Account record for the customer. These are Enterprise Customers.
   - If CRM Account Id is null in Zuora, this is typically for Individual Users / Non-Enterprise Customers. This means they are not in Salesforce and are not quoted in CPQ
+
 **- StaffTools**
   - All provisioning is done through StaffTools to dictate the services assigned to an Account. This data is received via API Callout from Zuora
   - This is a backend admin view to github.com
   - All customer data can be seen in StaffTools including Seats, Licenses, Expiration Dates, Usage Data, etc. This is where all customer Accounts, Repos, etc. are managed from. This includes both Enterprise and Individual users.
+
 **- VNext**
   - VNext is used to track all customer usage data. This usage data is passed to Zuora through the Data Warehouse and StaffTools monthly for billing
   - This usage data is used to determine Customer invoicing for Metered / Usage-Based Products
   - VNext replaced 'Muse', the prior usage tracking system in 2024
+
 
 ### Usage Based Sales/Billing Data Flow
 
@@ -63,7 +68,7 @@ All Metered Products are billed out of Zuora for GitHub customers. Metered Subsc
   - Copilot Premium Requests
 
 ### Self-Service Data Flow Overview
-[Flowcharts - Page 2.pdf](https://github.com/user-attachments/files/20872413/Flowcharts.-.Page.2.pdf)
+![Flowcharts - Page 2](https://github.com/user-attachments/assets/0f188bb0-be72-4382-931e-e8ea614d812f)
 
 - No new sales are originated out of self-service
 - Self-Service Renewals and Amendments are available to existing enterprise customers only. This means all Self-Serve customers will have an Account and Contact in Salesforce before the time of sale.
