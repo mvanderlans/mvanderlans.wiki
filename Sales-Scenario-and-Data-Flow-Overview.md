@@ -1,5 +1,5 @@
 ### High-Level Sales Process Overview
-![Sales-Serve Data Flow - Sales-Service Flow](https://github.com/user-attachments/assets/b71c6e75-6e4a-4aa2-8b2a-f658ff1ef792)
+![Sales-Serve Data Flow - Sales-Service Flow (1)](https://github.com/user-attachments/assets/fe007bd4-675c-4bf4-92ac-9bf6bd7121fe)
 
 ### Sales & Billing Systems Overview
 **- github.com (.Com)**
@@ -13,21 +13,21 @@
   - Nimbus consumes transactions in Salesforce and publish to .Com
 
 **- Salesforce**
-  - Sales-Serve Sales/Renewal/Amendments will originate in SFDC and worked manually by Sales Rep
-  - Customer Quotes being processed by Sales within CPQ see customers typically requesting discounts
+  - Sales-Serve Order/Renewal/Amendments will originate in SFDC and be worked manually by Sales Rep
+  - Customer Quotes being processed by Sales within CPQ see customers typically requesting discounts which can't be done via Self-Serve
   - For enterprise customers, it is expected that data including Licenses, Seats, Expiration Dates, etc. is a 1:1:1 match between Salesforce, Zuora, and StaffTools
 
 **- Zuora**
-  - All billing for GitHub is done through Zuora. It will receive Sales and Account information via SFDC.
+  - All billing for GitHub is done through Zuora. It will receive Contract and Account information via SFDC.
   - Connection exists from CPQ Contract & Subscription to Zuora Subscription & Rate Charge
-  - The only billing not processed through Zuora is for MSFT customers. This is sent to and billed out of Azure. If any Account has an Azure Billing Id populated, that Account is billed via Azure. Azure billing takes priority over any Zuora Id populated.
+  - The only billing not processed through Zuora is for MSFT customers. This is sent to and billed out of Azure. If any Account has an Azure Billing Id populated, that Account is billed via Azure. Azure billing takes priority over any Zuora Id populated if both are not null.
   - GitHub Customers Billed out of Azure still have their account and usage details visible in StaffTools.
   - If the CRM Account Id is populated in Zuora, that is the Salesforce Account record for the customer. These are Enterprise Customers.
-  - If CRM Account Id is null in Zuora, this is typically for Individual Users / Non-Enterprise Customers. This means they are not in Salesforce and are not quoted in CPQ
+  - If CRM Account Id is null in Zuora, this is typically for Individual Users / Non-Enterprise Customers. This means they are not in Salesforce and are not quoted out of CPQ.
 
 **- StaffTools**
   - All provisioning is done through StaffTools to dictate the services assigned to an Account. This data is received via API Callout from Zuora
-  - This is a backend admin view to github.com
+  - This is a backend admin view to github.com. Details in StaffTools are received from Zuora.
   - All customer data can be seen in StaffTools including Seats, Licenses, Expiration Dates, Usage Data, etc. This is where all customer Accounts, Repos, etc. are managed from. This includes both Enterprise and Individual users.
 
 **- VNext**
@@ -40,12 +40,12 @@
 
 Sales for Metered Products are performed out of Salesforce via Sales Rep manual actions. Self-Service for Metered Products is not currently enabled. Quotes with Metered Products in CPQ are flagged in the system. This flag is passed to the resulting Salesforce Contract, then to Zuora via Integration.
 
-All Metered Products are billed out of Zuora for GitHub customers. Metered Subscriptions in Zuora are never renewed, they are instead treated as evergreen and the End Date is pushed out 10 years from the Salesforce End Date.
+All Metered Products are billed out of Zuora for GitHub customers. Metered Subscriptions in Zuora are never renewed, they are instead treated as 'Evergreen' and the End Date is pushed out 10 years from the Salesforce End Date.
 
 **Usage Based Products**
 - Metered Products List: 
   - Microsoft Metered Usage
-  - GitHUb Metered Products Pre-Purchase
+  - GitHub Metered Products Pre-Purchase
   - Metered Billing Overage True Up
   - GHAE Commercial Cloud
   - GHAE Government Cloud
@@ -70,11 +70,11 @@ All Metered Products are billed out of Zuora for GitHub customers. Metered Subsc
 ### Self-Service Data Flow Overview
 ![Flowcharts - Page 2](https://github.com/user-attachments/assets/0f188bb0-be72-4382-931e-e8ea614d812f)
 
-- No new sales are originated out of self-service
+- No Orders (net new Contracts / Services) are originated out of self-service deals.
 - Self-Service Renewals and Amendments are available to existing enterprise customers only. This means all Self-Serve customers will have an Account and Contact in Salesforce before the time of sale.
-- Existing enterprise customer have the option to add on GHAS through self serve.
+- Existing enterprise customers have the option to upgrade existing services to include GHAS through self serve.
 - In bound Self-Service Requests from customers may be for GitHub Enterprise, GitHub Enterprise Cloud, or GitHub Advanced Security
-- In order to be eligible for in product self service they must have an existing Account and Contract in Salesforce. Only volumed enterprise customers that the below requirements: 
+- In order to be eligible for in product self service they must have an existing Account and Contract in Salesforce. Only volumed enterprise customers that meet the below requirements: 
 - Account
   - If Business Segment = SMB, Max Discount across current subscriptions must be <= 15% AND Contract License ARR + Contract Support ARR) <= 20,000
   - If Account Owner = Digital Sales, Max Discount across current subscriptions must be <= 25%
@@ -97,7 +97,9 @@ Dotcom only allows customers to self serve renew expired contracts up to 1 year 
 ### Edge Process Callouts
 - Support
   - When Support SKUs are sold in Salesforce CPQ, the Subscription data is not passed directly to Zuora.
-  - Revenue Account will review the Support sale before manually updating Customer Account and Subscriptions in Zuora with the Support purchased
-- License/Volume customers may go hybrid, we are going to get metered actions from them. For that, do we need to create Opportunities for them. What's the quantity for metered products that we sell for them. If it is a zero quantity, why? How do we deal with custmoers who want to go full metered - Renew them into full Metered Opportunity_
+  - The Revenue Accounting team will instead review the Support sale before manually updating Customer Account and Subscriptions in Zuora with the Support purchased
+
+Questions:
+- License/Volume customers may go hybrid, we are going to get metered actions from them. For that, do we need to create Opportunities for them. What's the quantity for metered products that we sell for them. If it is a zero quantity, why? How do we deal with customers who want to go full metered - Renew them into full Metered Opportunity_
 - _What is saved in DataWarehouse from Transactions? Write DAGS against the transaction data to bring it into Salesforce - Is MSFT data in Data Warehouse?_
 - _When MSFT vscode customers want copilot - they sell it with MSFT and bill it - then inform GitHub to provision it - Azure Id is used here. Do these transactions exist in Salesforce and/or Zuora?_
