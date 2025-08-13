@@ -98,8 +98,3 @@ Dotcom only allows customers to self serve renew expired contracts up to 1 year 
 - Support
   - When Support SKUs are sold in Salesforce CPQ, the Subscription data is not passed directly to Zuora.
   - The Revenue Accounting team will instead review the Support sale before manually updating Customer Account and Subscriptions in Zuora with the Support purchased
-
-Questions:
-- License/Volume customers may go hybrid, we are going to get metered actions from them. For that, do we need to create Opportunities for them. What's the quantity for metered products that we sell for them. If it is a zero quantity, why? How do we deal with customers who want to go full metered - Renew them into full Metered Opportunity_
-- _What is saved in DataWarehouse from Transactions? Write DAGS against the transaction data to bring it into Salesforce - Is MSFT data in Data Warehouse?_
-- _When MSFT vscode customers want copilot - they sell it with MSFT and bill it - then inform GitHub to provision it - Azure Id is used here. Do these transactions exist in Salesforce and/or Zuora?_
